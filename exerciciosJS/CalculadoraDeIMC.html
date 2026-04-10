@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora IMC</title>
+
+    <link rel="stylesheet" href="CalculadoraDeIMC.css">
+
+<h1>IMC</h1>
+
+</head>
+
+<body>
+    
+
+    <section>
+        <div id="cal">
+            
+        <p>insira seu peso: <input type="number" id="valor1"></p>
+
+         insira sua altura: <input type="number" id="valor2"> 
+        <input type="button" value="verificar" id="valor3" onclick="calcular()">
+        </p>
+
+        <div id="resultado"></div>
+        
+    </section>  
+
+<script>
+
+        function calcular() {
+        let peso = Number(document.getElementById("valor1").value);
+        let altura = Number(document.getElementById("valor2").value);
+        let res = document.getElementById("resultado");
+
+        res.innerHTML = "";
+
+ 
+        if (!peso || !altura || altura <= 0) { 
+            res.innerHTML = '⚠️ Preencha todos os campos corretamente.';
+            return;
+
+        }
+
+        let altura2 =  altura ** 2;
+        let imc = peso / altura2;
+
+        let msg = "";
+
+        
+        if (imc < 18.5){
+            msg = "Você esta abaixo do peso!";
+        }
+        
+        else if (imc >= 18.5 && imc <= 24.9){
+            msg = "Seu peso esta saudável!";
+        }
+
+        else if (imc >= 25 && imc <= 29.9){
+            msg = "Você esta com sobrepeso!";
+        }
+
+         else {
+            msg = "⚠️ Obesidade. Possíveis riscos à saúde.";
+        }
+
+        res.innerHTML = `<p>Seu IMC é <strong>${imc.toFixed(2)}</strong></p> <p>${msg}</p>`;
+    }
+
+
+</script>
+
+
+
+
+    <footer>
+        <p>&copy;Haniel Projects</p>  
+    </footer>
+    
+</body>
+
+</html>
