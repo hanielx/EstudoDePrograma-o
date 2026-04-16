@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+   <style>
+    body {
+        font: normal 20px arial;
+
+
+    }
+
+
+   </style>
+
+</head>
+<body>
+    <h1>Calculadora</h1>
+    <input type="number" name="caixa1" id="caixa1">    
+    
+    <select id="operacao">
+        <option value="somar">+</option>
+        <option value="subtrair">-</option>
+    </select>
+
+    <input type="number" name="caixa2" id="caixa2">
+    <input type="button" value="Resultado" onclick="calcular()">
+    <div id="res"></div>
+    
+
+    <script>
+            function calcular() {
+                var tn1 =  document.getElementById('caixa1');
+                var tn2 = document.getElementById('caixa2');
+                var operacao = document.getElementById('operacao').value;
+                var res = document.getElementById('res');
+
+                var n1 = Number(tn1.value);
+                var n2 = Number(tn2.value);
+                var resultado;
+
+                switch (operacao) {
+                    case 'somar':
+                     resultado = n1 + n2;
+                     break;
+                     case 'subtrair': 
+                     resultado = n1 - n2;
+                     break;
+                }
+
+
+                res.innerHTML = `= ${resultado}`;
+
+            }
+
+          
+
+          
+    </script>
+   
+</body>
+</html>
